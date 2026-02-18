@@ -1,0 +1,88 @@
+@startuml
+
+!theme plain
+skinparam classBackgroundColor #FEFEFE
+skinparam classBorderColor #000000
+skinparam arrowColor #000000
+
+class Main {
+    {static} +main(args: String[]): void
+}
+
+class Persona {
+    -nombre: String
+    -apellido: String
+    -pasaporte: Pasaporte
+    -mascota: Mascota
+    +Persona(nombre: String, apellido: String)
+    +getNombre(): String
+    +setNombre(nombre: String): void
+    +getApellido(): String
+    +setApellido(apellido: String): void
+    +getPasaporte(): Pasaporte
+    -setPasaporte(pasaporte: Pasaporte): void
+    +sacarPasaporte(numero: int, nacionalidad: String, fechaEmision: LocalDate, fechaVencimiento: LocalDate): void
+    +tomarVuelo(destino: String): void
+    +adoptarMascota(mascota: Mascota): void
+    +getMascota(): Mascota
+    +jugarConMascota(): void
+    +usarMaquinaSoldar(maquina: MaquinaSoldar, metal: String): void
+}
+
+class Pasaporte {
+    -numero: int
+    -nacionalidad: String
+    -fechaEmision: LocalDate
+    -fechaVencimiento: LocalDate
+    +Pasaporte(numero: int, nacionalidad: String, fechaEmision: LocalDate, fechaVencimiento: LocalDate)
+    +getNumero(): int
+    -setNumero(numero: int): void
+    +getNacionalidad(): String
+    +setNacionalidad(nacionalidad: String): void
+    +getFechaEmision(): LocalDate
+    +setFechaEmision(fechaEmision: LocalDate): void
+    +getFechaVencimiento(): LocalDate
+    +setFechaVencimiento(fechaVencimiento: LocalDate): void
+    +estaVigente(): boolean
+}
+
+class Mascota {
+    -nombre: String
+    -raza: String
+    -edad: int
+    +Mascota(nombre: String, raza: String, edad: int)
+    +getNombre(): String
+    +setNombre(nombre: String): void
+    +getRaza(): String
+    +setRaza(raza: String): void
+    +getEdad(): int
+    +setEdad(edad: int): void
+}
+
+class MaquinaSoldar {
+    -marca: String
+    -modelo: String
+    -potencia: int
+    -metales: String[]
+    +MaquinaSoldar(marca: String, modelo: String, potencia: int, metales: String[])
+    +getMarca(): String
+    +setMarca(marca: String): void
+    +getModelo(): String
+    +setModelo(modelo: String): void
+    +getPotencia(): int
+    +setPotencia(potencia: int): void
+    +getMetales(): String[]
+    +setMetales(metales: String[]):
+    +soldar(metal: String): void
+}
+
+' Relaciones
+Persona "1" *-- "0..1" Pasaporte : tiene
+Persona "1" o-- "0..1" Mascota : adopta
+Persona ..> MaquinaSoldar : usa
+
+Main ..> Persona : crea
+Main ..> MaquinaSoldar : crea
+Main ..> Mascota : crea
+
+@enduml
